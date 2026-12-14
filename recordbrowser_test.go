@@ -32,8 +32,8 @@ func TestRecordBrowserFindsPublishedRecord(t *testing.T) {
 	defer clnt.Close()
 
 	const (
-		classIN = DNSClass(1)
-		typeTXT = DNSType(16)
+		classIN = DNSClassIN
+		typeTXT = DNSTypeTXT
 	)
 
 	name := browserTestName("go-avahi-rb") + ".local"
@@ -110,7 +110,7 @@ func TestRecordBrowserInvalidName(t *testing.T) {
 	defer clnt.Close()
 
 	browser, err := NewRecordBrowser(clnt, IfIndexUnspec, ProtocolUnspec,
-		"..", DNSClass(1), DNSType(16), 0)
+		"..", DNSClassIN, DNSTypeTXT, 0)
 	if err == nil {
 		browser.Close()
 		t.Fatal("NewRecordBrowser with invalid name: expected error")
@@ -124,7 +124,7 @@ func TestRecordBrowserClose(t *testing.T) {
 	defer clnt.Close()
 
 	browser, err := NewRecordBrowser(clnt, IfIndexUnspec, ProtocolUnspec,
-		browserTestName("go-avahi-rb")+".local", DNSClass(1), DNSType(16), 0)
+		browserTestName("go-avahi-rb")+".local", DNSClassIN, DNSTypeTXT, 0)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -153,7 +153,7 @@ func TestRecordBrowserGetCanceled(t *testing.T) {
 	defer clnt.Close()
 
 	browser, err := NewRecordBrowser(clnt, IfIndexUnspec, ProtocolUnspec,
-		browserTestName("go-avahi-rb")+".local", DNSClass(1), DNSType(16), 0)
+		browserTestName("go-avahi-rb")+".local", DNSClassIN, DNSTypeTXT, 0)
 	if err != nil {
 		t.Fatal(err)
 	}
